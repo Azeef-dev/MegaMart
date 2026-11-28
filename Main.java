@@ -4,6 +4,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import utils.Theme;
 
 public class Main extends JFrame {
 
@@ -24,6 +25,7 @@ public class Main extends JFrame {
     private JLabel lblTotalProducts;
 
     public Main() {
+        Theme.installFonts();
         setTitle("MegaMart - Supermarket Management & Billing System");
         setSize(1100, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -51,7 +53,7 @@ public class Main extends JFrame {
         loginBox.setPreferredSize(new Dimension(400, 320));
 
         JLabel title = new JLabel("MEGAMART POS LOGIN", SwingConstants.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 20));
+        title.setFont(Theme.font(Font.BOLD, 20));
         title.setForeground(new Color(24, 44, 97));
 
         JTextField txtUser = new JTextField("admin");
@@ -63,7 +65,7 @@ public class Main extends JFrame {
         JButton btnLogin = new JButton("LOGIN TO SYSTEM");
         btnLogin.setBackground(new Color(39, 174, 96));
         btnLogin.setForeground(Color.WHITE);
-        btnLogin.setFont(new Font("Arial", Font.BOLD, 14));
+        btnLogin.setFont(Theme.font(Font.BOLD, 14));
         btnLogin.setFocusPainted(false);
 
         JLabel hint = new JLabel("Default ID: admin | Pass: 1234", SwingConstants.CENTER);
@@ -100,7 +102,7 @@ public class Main extends JFrame {
 
         JLabel appTitle = new JLabel("MegaMart - Enterprise ERP & Billing System");
         appTitle.setForeground(Color.WHITE);
-        appTitle.setFont(new Font("Arial", Font.BOLD, 22));
+        appTitle.setFont(Theme.font(Font.BOLD, 22));
 
         JButton btnLogout = new JButton("Logout");
         btnLogout.setBackground(new Color(231, 76, 60));
@@ -112,7 +114,7 @@ public class Main extends JFrame {
 
         // Tabs (Billing, Inventory, Analytics)
         JTabbedPane tabs = new JTabbedPane();
-        tabs.setFont(new Font("Arial", Font.BOLD, 14));
+        tabs.setFont(Theme.font(Font.BOLD, 14));
 
         // Pehle Inventory banayenge taake products load ho jayein
         JPanel inventoryPanel = createInventoryTab();
@@ -147,7 +149,7 @@ public class Main extends JFrame {
 
         JTable table = new JTable(inventoryModel);
         table.setRowHeight(28);
-        table.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
+        table.getTableHeader().setFont(Theme.font(Font.BOLD, 14));
 
         // Left Form to Add Products
         JPanel form = new JPanel(new GridLayout(7, 1, 10, 10));
@@ -233,7 +235,7 @@ public class Main extends JFrame {
         JButton btnAddToCart = new JButton("Add to Cart >>");
         btnAddToCart.setBackground(new Color(39, 174, 96));
         btnAddToCart.setForeground(Color.WHITE);
-        btnAddToCart.setFont(new Font("Arial", Font.BOLD, 14));
+        btnAddToCart.setFont(Theme.font(Font.BOLD, 14));
 
         JButton btnClearCart = new JButton("Clear Bill");
         btnClearCart.setBackground(new Color(243, 156, 18));
@@ -251,7 +253,7 @@ public class Main extends JFrame {
         cartTable.setRowHeight(25);
 
         JLabel lblBillTotal = new JLabel("Total Amount: Rs. 0.0", SwingConstants.RIGHT);
-        lblBillTotal.setFont(new Font("Arial", Font.BOLD, 20));
+        lblBillTotal.setFont(Theme.font(Font.BOLD, 20));
         lblBillTotal.setForeground(new Color(192, 57, 43));
 
         leftPanel.add(inputPanel, BorderLayout.NORTH);
@@ -270,12 +272,12 @@ public class Main extends JFrame {
         JButton btnGenerate = new JButton("Generate Final Receipt");
         btnGenerate.setBackground(new Color(24, 44, 97));
         btnGenerate.setForeground(Color.WHITE);
-        btnGenerate.setFont(new Font("Arial", Font.BOLD, 14));
+        btnGenerate.setFont(Theme.font(Font.BOLD, 14));
 
         JButton btnPrint = new JButton("Print / Save PDF");
         btnPrint.setBackground(new Color(142, 68, 173));
         btnPrint.setForeground(Color.WHITE);
-        btnPrint.setFont(new Font("Arial", Font.BOLD, 14));
+        btnPrint.setFont(Theme.font(Font.BOLD, 14));
 
         btnPanel.add(btnGenerate);
         btnPanel.add(btnPrint);

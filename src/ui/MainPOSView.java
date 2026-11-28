@@ -113,7 +113,7 @@ public class MainPOSView extends JFrame {
         menu.setOpaque(false);
 
         JLabel menuLbl = new JLabel("MAIN NAVIGATION");
-        menuLbl.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        menuLbl.setFont(Theme.font(Font.BOLD, 11));
         menuLbl.setForeground(new Color(100, 116, 139));
         menuLbl.setBorder(new EmptyBorder(0, 10, 0, 0));
 
@@ -252,7 +252,7 @@ public class MainPOSView extends JFrame {
 
         lblGrandTotal = new JLabel("NET PAYABLE: Rs. 0.00", SwingConstants.RIGHT);
         lblGrandTotal.setForeground(Theme.SUCCESS);
-        lblGrandTotal.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        lblGrandTotal.setFont(Theme.font(Font.BOLD, 18));
 
         summaryBar.add(lblSubTotal);
         summaryBar.add(lblTax);

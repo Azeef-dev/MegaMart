@@ -1,4 +1,5 @@
 import ui.LoginView;
+import utils.Theme;
 import javax.swing.*;
 
 public class MainApp {
@@ -8,6 +9,7 @@ public class MainApp {
         } catch (Exception ignored) {
         }
 
+        Theme.installFonts();
         SwingUtilities.invokeLater(() -> {
             new LoginView().setVisible(true);
         });

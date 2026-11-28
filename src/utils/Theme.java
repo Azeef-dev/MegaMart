@@ -5,6 +5,10 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 import java.awt.*;
+import java.awt.FontFormatException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Enumeration;
 
 public class Theme {
     public static final Color SIDEBAR_BG = new Color(15, 23, 42);
@@ -19,10 +23,45 @@ public class Theme {
     public static final Color TEXT_DARK = new Color(30, 41, 59);
     public static final Color TEXT_MUTED = new Color(100, 116, 139);
 
-    public static final Font FONT_TITLE = new Font("Segoe UI", Font.BOLD, 20);
-    public static final Font FONT_SUBTITLE = new Font("Segoe UI", Font.BOLD, 14);
-    public static final Font FONT_REGULAR = new Font("Segoe UI", Font.PLAIN, 13);
-    public static final Font FONT_BOLD = new Font("Segoe UI", Font.BOLD, 13);
+    private static final Font POPPINS_REGULAR = loadFont("Poppins-Regular.ttf");
+    private static final Font POPPINS_BOLD = loadFont("Poppins-Bold.ttf");
+
+    public static final Font FONT_TITLE = font(Font.BOLD, 20);
+    public static final Font FONT_SUBTITLE = font(Font.BOLD, 14);
+    public static final Font FONT_REGULAR = font(Font.PLAIN, 13);
+    public static final Font FONT_BOLD = font(Font.BOLD, 13);
+
+    public static Font font(int style, int size) {
+        Font face = (style & Font.BOLD) != 0 ? POPPINS_BOLD : POPPINS_REGULAR;
+        return face.deriveFont(style, (float) size);
+    }
+
+    public static void installFonts() {
+        UIDefaults defaults = UIManager.getDefaults();
+        Enumeration<Object> keys = defaults.keys();
+        while (keys.hasMoreElements()) {
+            Object key = keys.nextElement();
+            Object value = defaults.get(key);
+            if (value instanceof Font) {
+                Font current = (Font) value;
+                defaults.put(key, font(current.getStyle(), current.getSize()));
+            }
+        }
+    }
+
+    private static Font loadFont(String fileName) {
+        String resource = "/fonts/" + fileName;
+        try (InputStream stream = Theme.class.getResourceAsStream(resource)) {
+            if (stream == null) {
+                throw new IllegalStateException("Missing Poppins font resource: " + resource);
+            }
+            Font loaded = Font.createFont(Font.TRUETYPE_FONT, stream);
+            GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(loaded);
+            return loaded;
+        } catch (FontFormatException | IOException e) {
+            throw new IllegalStateException("Unable to load Poppins font resource: " + resource, e);
+        }
+    }
 
     public static JButton createButton(String text, Color bg, VectorIcon.Type iconType) {
         JButton btn = new JButton(text);

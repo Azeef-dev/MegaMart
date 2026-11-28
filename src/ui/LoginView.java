@@ -25,7 +25,7 @@ public class LoginView extends JFrame {
 
         JLabel iconLbl = new JLabel(new VectorIcon(VectorIcon.Type.POS, 56, Theme.PRIMARY));
         JLabel title = new JLabel("MEGAMART ERP", SwingConstants.CENTER);
-        title.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        title.setFont(Theme.font(Font.BOLD, 28));
         title.setForeground(Color.WHITE);
 
         JLabel sub = new JLabel("Enterprise Point of Sale & Inventory", SwingConstants.CENTER);
@@ -33,7 +33,7 @@ public class LoginView extends JFrame {
         sub.setForeground(new Color(148, 163, 184));
 
         JLabel ver = new JLabel("v3.5 Professional Edition", SwingConstants.CENTER);
-        ver.setFont(new Font("Segoe UI", Font.ITALIC, 12));
+        ver.setFont(Theme.font(Font.ITALIC, 12));
         ver.setForeground(Theme.SUCCESS);
 
         brandBox.add(iconLbl);
