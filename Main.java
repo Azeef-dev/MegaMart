@@ -2,11 +2,18 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import utils.Theme;
+import java.util.Enumeration;
 
 public class Main extends JFrame {
+    private static final Font POPPINS_REGULAR = loadFont("Poppins-Regular.ttf");
+    private static final Font POPPINS_BOLD = loadFont("Poppins-Bold.ttf");
 
     // Layouts aur Panels
     private CardLayout cardLayout;
@@ -25,7 +32,7 @@ public class Main extends JFrame {
     private JLabel lblTotalProducts;
 
     public Main() {
-        Theme.installFonts();
+        installFonts();
         setTitle("MegaMart - Supermarket Management & Billing System");
         setSize(1100, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -53,7 +60,7 @@ public class Main extends JFrame {
         loginBox.setPreferredSize(new Dimension(400, 320));
 
         JLabel title = new JLabel("MEGAMART POS LOGIN", SwingConstants.CENTER);
-        title.setFont(Theme.font(Font.BOLD, 20));
+        title.setFont(font(Font.BOLD, 20));
         title.setForeground(new Color(24, 44, 97));
 
         JTextField txtUser = new JTextField("admin");
@@ -65,7 +72,7 @@ public class Main extends JFrame {
         JButton btnLogin = new JButton("LOGIN TO SYSTEM");
         btnLogin.setBackground(new Color(39, 174, 96));
         btnLogin.setForeground(Color.WHITE);
-        btnLogin.setFont(Theme.font(Font.BOLD, 14));
+        btnLogin.setFont(font(Font.BOLD, 14));
         btnLogin.setFocusPainted(false);
 
         JLabel hint = new JLabel("Default ID: admin | Pass: 1234", SwingConstants.CENTER);
@@ -102,7 +109,7 @@ public class Main extends JFrame {
 
         JLabel appTitle = new JLabel("MegaMart - Enterprise ERP & Billing System");
         appTitle.setForeground(Color.WHITE);
-        appTitle.setFont(Theme.font(Font.BOLD, 22));
+        appTitle.setFont(font(Font.BOLD, 22));
 
         JButton btnLogout = new JButton("Logout");
         btnLogout.setBackground(new Color(231, 76, 60));
@@ -114,7 +121,7 @@ public class Main extends JFrame {
 
         // Tabs (Billing, Inventory, Analytics)
         JTabbedPane tabs = new JTabbedPane();
-        tabs.setFont(Theme.font(Font.BOLD, 14));
+        tabs.setFont(font(Font.BOLD, 14));
 
         // Pehle Inventory banayenge taake products load ho jayein
         JPanel inventoryPanel = createInventoryTab();
@@ -149,7 +156,7 @@ public class Main extends JFrame {
 
         JTable table = new JTable(inventoryModel);
         table.setRowHeight(28);
-        table.getTableHeader().setFont(Theme.font(Font.BOLD, 14));
+        table.getTableHeader().setFont(font(Font.BOLD, 14));
 
         // Left Form to Add Products
         JPanel form = new JPanel(new GridLayout(7, 1, 10, 10));
@@ -235,7 +242,7 @@ public class Main extends JFrame {
         JButton btnAddToCart = new JButton("Add to Cart >>");
         btnAddToCart.setBackground(new Color(39, 174, 96));
         btnAddToCart.setForeground(Color.WHITE);
-        btnAddToCart.setFont(Theme.font(Font.BOLD, 14));
+        btnAddToCart.setFont(font(Font.BOLD, 14));
 
         JButton btnClearCart = new JButton("Clear Bill");
         btnClearCart.setBackground(new Color(243, 156, 18));
@@ -253,7 +260,7 @@ public class Main extends JFrame {
         cartTable.setRowHeight(25);
 
         JLabel lblBillTotal = new JLabel("Total Amount: Rs. 0.0", SwingConstants.RIGHT);
-        lblBillTotal.setFont(Theme.font(Font.BOLD, 20));
+        lblBillTotal.setFont(font(Font.BOLD, 20));
         lblBillTotal.setForeground(new Color(192, 57, 43));
 
         leftPanel.add(inputPanel, BorderLayout.NORTH);
@@ -272,12 +279,12 @@ public class Main extends JFrame {
         JButton btnGenerate = new JButton("Generate Final Receipt");
         btnGenerate.setBackground(new Color(24, 44, 97));
         btnGenerate.setForeground(Color.WHITE);
-        btnGenerate.setFont(Theme.font(Font.BOLD, 14));
+        btnGenerate.setFont(font(Font.BOLD, 14));
 
         JButton btnPrint = new JButton("Print / Save PDF");
         btnPrint.setBackground(new Color(142, 68, 173));
         btnPrint.setForeground(Color.WHITE);
-        btnPrint.setFont(Theme.font(Font.BOLD, 14));
+        btnPrint.setFont(font(Font.BOLD, 14));
 
         btnPanel.add(btnGenerate);
         btnPanel.add(btnPrint);
@@ -423,6 +430,35 @@ public class Main extends JFrame {
             lblTotalProducts.setText(
                     "<html><center><span style='font-size:14px;'>Products in Inventory</span><br><br><span style='font-size:26px; font-weight:bold;'>"
                             + inventoryModel.getRowCount() + "</span></center></html>");
+        }
+    }
+
+    private static Font font(int style, int size) {
+        Font face = (style & Font.BOLD) != 0 ? POPPINS_BOLD : POPPINS_REGULAR;
+        return face.deriveFont(style, (float) size);
+    }
+
+    private static Font loadFont(String fileName) {
+        Path path = Paths.get("src", "fonts", fileName);
+        try (InputStream stream = Files.newInputStream(path)) {
+            Font loaded = Font.createFont(Font.TRUETYPE_FONT, stream);
+            GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(loaded);
+            return loaded;
+        } catch (IOException | FontFormatException e) {
+            throw new IllegalStateException("Unable to load Poppins font: " + path, e);
+        }
+    }
+
+    private static void installFonts() {
+        UIDefaults defaults = UIManager.getDefaults();
+        Enumeration<Object> keys = defaults.keys();
+        while (keys.hasMoreElements()) {
+            Object key = keys.nextElement();
+            Object value = defaults.get(key);
+            if (value instanceof Font) {
+                Font current = (Font) value;
+                defaults.put(key, font(current.getStyle(), current.getSize()));
+            }
         }
     }
 
