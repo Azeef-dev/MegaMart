@@ -135,15 +135,15 @@ public class Main extends JFrame {
         panel.setBorder(new EmptyBorder(15, 15, 15, 15));
 
         // Table Model
-        String[] cols = {"Product ID", "Product Name", "Category", "Price (Rs.)", "Stock Qty"};
+        String[] cols = { "Product ID", "Product Name", "Category", "Price (Rs.)", "Stock Qty" };
         inventoryModel = new DefaultTableModel(cols, 0);
-        
+
         // Dummy Data pehle se daal rahe hain
-        inventoryModel.addRow(new Object[]{"P101", "Basmati Rice (5kg)", "Grocery", "1800.0", "50"});
-        inventoryModel.addRow(new Object[]{"P102", "Cooking Oil (1L)", "Grocery", "520.0", "80"});
-        inventoryModel.addRow(new Object[]{"P103", "Nestle Milk Pack", "Dairy", "280.0", "120"});
-        inventoryModel.addRow(new Object[]{"P104", "Colgate Toothpaste", "Personal Care", "350.0", "40"});
-        inventoryModel.addRow(new Object[]{"P105", "Lipton Tea (Large)", "Beverages", "950.0", "35"});
+        inventoryModel.addRow(new Object[] { "P101", "Basmati Rice (5kg)", "Grocery", "1800.0", "50" });
+        inventoryModel.addRow(new Object[] { "P102", "Cooking Oil (1L)", "Grocery", "520.0", "80" });
+        inventoryModel.addRow(new Object[] { "P103", "Nestle Milk Pack", "Dairy", "280.0", "120" });
+        inventoryModel.addRow(new Object[] { "P104", "Colgate Toothpaste", "Personal Care", "350.0", "40" });
+        inventoryModel.addRow(new Object[] { "P105", "Lipton Tea (Large)", "Beverages", "950.0", "35" });
 
         JTable table = new JTable(inventoryModel);
         table.setRowHeight(28);
@@ -154,11 +154,16 @@ public class Main extends JFrame {
         form.setBorder(BorderFactory.createTitledBorder("Add New Product"));
         form.setPreferredSize(new Dimension(300, 0));
 
-        JTextField txtId = new JTextField(); txtId.setBorder(BorderFactory.createTitledBorder("Product ID (e.g. P106)"));
-        JTextField txtName = new JTextField(); txtName.setBorder(BorderFactory.createTitledBorder("Product Name"));
-        JTextField txtCat = new JTextField(); txtCat.setBorder(BorderFactory.createTitledBorder("Category"));
-        JTextField txtPrice = new JTextField(); txtPrice.setBorder(BorderFactory.createTitledBorder("Price (Rs.)"));
-        JTextField txtStock = new JTextField(); txtStock.setBorder(BorderFactory.createTitledBorder("Stock Quantity"));
+        JTextField txtId = new JTextField();
+        txtId.setBorder(BorderFactory.createTitledBorder("Product ID (e.g. P106)"));
+        JTextField txtName = new JTextField();
+        txtName.setBorder(BorderFactory.createTitledBorder("Product Name"));
+        JTextField txtCat = new JTextField();
+        txtCat.setBorder(BorderFactory.createTitledBorder("Category"));
+        JTextField txtPrice = new JTextField();
+        txtPrice.setBorder(BorderFactory.createTitledBorder("Price (Rs.)"));
+        JTextField txtStock = new JTextField();
+        txtStock.setBorder(BorderFactory.createTitledBorder("Stock Quantity"));
 
         JButton btnAdd = new JButton("Add Product to Stock");
         btnAdd.setBackground(new Color(41, 128, 185));
@@ -173,8 +178,13 @@ public class Main extends JFrame {
                 JOptionPane.showMessageDialog(this, "Tamam khane pur karein!");
                 return;
             }
-            inventoryModel.addRow(new Object[]{txtId.getText(), txtName.getText(), txtCat.getText(), txtPrice.getText(), txtStock.getText()});
-            txtId.setText(""); txtName.setText(""); txtCat.setText(""); txtPrice.setText(""); txtStock.setText("");
+            inventoryModel.addRow(new Object[] { txtId.getText(), txtName.getText(), txtCat.getText(),
+                    txtPrice.getText(), txtStock.getText() });
+            txtId.setText("");
+            txtName.setText("");
+            txtCat.setText("");
+            txtPrice.setText("");
+            txtStock.setText("");
             updateDashboard();
             JOptionPane.showMessageDialog(this, "Product kamyabi se add ho gaya!");
         });
@@ -189,8 +199,13 @@ public class Main extends JFrame {
             }
         });
 
-        form.add(txtId); form.add(txtName); form.add(txtCat); form.add(txtPrice); form.add(txtStock);
-        form.add(btnAdd); form.add(btnDelete);
+        form.add(txtId);
+        form.add(txtName);
+        form.add(txtCat);
+        form.add(txtPrice);
+        form.add(txtStock);
+        form.add(btnAdd);
+        form.add(btnDelete);
 
         panel.add(form, BorderLayout.WEST);
         panel.add(new JScrollPane(table), BorderLayout.CENTER);
@@ -230,7 +245,7 @@ public class Main extends JFrame {
         inputPanel.add(btnAddToCart);
 
         // Cart Table
-        String[] cartCols = {"Item Name", "Price", "Qty", "Total"};
+        String[] cartCols = { "Item Name", "Price", "Qty", "Total" };
         cartModel = new DefaultTableModel(cartCols, 0);
         JTable cartTable = new JTable(cartModel);
         cartTable.setRowHeight(25);
@@ -287,7 +302,7 @@ public class Main extends JFrame {
                     double price = Double.parseDouble(inventoryModel.getValueAt(i, 3).toString());
                     double itemTotal = price * qty;
 
-                    cartModel.addRow(new Object[]{name, price, qty, itemTotal});
+                    cartModel.addRow(new Object[] { name, price, qty, itemTotal });
                     currentBillTotal += itemTotal;
                     lblBillTotal.setText("Total Amount: Rs. " + currentBillTotal);
                     found = true;
@@ -323,7 +338,8 @@ public class Main extends JFrame {
 
             for (int i = 0; i < cartModel.getRowCount(); i++) {
                 String name = cartModel.getValueAt(i, 0).toString();
-                if (name.length() > 16) name = name.substring(0, 16);
+                if (name.length() > 16)
+                    name = name.substring(0, 16);
                 String price = cartModel.getValueAt(i, 1).toString();
                 String q = cartModel.getValueAt(i, 2).toString();
                 String tot = cartModel.getValueAt(i, 3).toString();
@@ -373,7 +389,8 @@ public class Main extends JFrame {
 
         lblTotalRevenue = createStatCard("Total Sales Revenue", "Rs. 0.0", new Color(39, 174, 96));
         lblTotalOrders = createStatCard("Total Bills Generated", "0", new Color(41, 128, 185));
-        lblTotalProducts = createStatCard("Products in Inventory", String.valueOf(inventoryModel.getRowCount()), new Color(142, 68, 173));
+        lblTotalProducts = createStatCard("Products in Inventory", String.valueOf(inventoryModel.getRowCount()),
+                new Color(142, 68, 173));
 
         panel.add(lblTotalRevenue);
         panel.add(lblTotalOrders);
@@ -383,7 +400,9 @@ public class Main extends JFrame {
     }
 
     private JLabel createStatCard(String title, String value, Color bg) {
-        JLabel label = new JLabel("<html><center><span style='font-size:14px;'>" + title + "</span><br><br><span style='font-size:26px; font-weight:bold;'>" + value + "</span></center></html>", SwingConstants.CENTER);
+        JLabel label = new JLabel("<html><center><span style='font-size:14px;'>" + title
+                + "</span><br><br><span style='font-size:26px; font-weight:bold;'>" + value + "</span></center></html>",
+                SwingConstants.CENTER);
         label.setOpaque(true);
         label.setBackground(bg);
         label.setForeground(Color.WHITE);
@@ -393,9 +412,15 @@ public class Main extends JFrame {
 
     private void updateDashboard() {
         if (lblTotalRevenue != null) {
-            lblTotalRevenue.setText("<html><center><span style='font-size:14px;'>Total Sales Revenue</span><br><br><span style='font-size:26px; font-weight:bold;'>Rs. " + String.format("%.2f", totalRevenue) + "</span></center></html>");
-            lblTotalOrders.setText("<html><center><span style='font-size:14px;'>Total Bills Generated</span><br><br><span style='font-size:26px; font-weight:bold;'>" + totalOrders + "</span></center></html>");
-            lblTotalProducts.setText("<html><center><span style='font-size:14px;'>Products in Inventory</span><br><br><span style='font-size:26px; font-weight:bold;'>" + inventoryModel.getRowCount() + "</span></center></html>");
+            lblTotalRevenue.setText(
+                    "<html><center><span style='font-size:14px;'>Total Sales Revenue</span><br><br><span style='font-size:26px; font-weight:bold;'>Rs. "
+                            + String.format("%.2f", totalRevenue) + "</span></center></html>");
+            lblTotalOrders.setText(
+                    "<html><center><span style='font-size:14px;'>Total Bills Generated</span><br><br><span style='font-size:26px; font-weight:bold;'>"
+                            + totalOrders + "</span></center></html>");
+            lblTotalProducts.setText(
+                    "<html><center><span style='font-size:14px;'>Products in Inventory</span><br><br><span style='font-size:26px; font-weight:bold;'>"
+                            + inventoryModel.getRowCount() + "</span></center></html>");
         }
     }
 
