@@ -5,7 +5,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 import java.awt.*;
-import java.awt.FontFormatException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Enumeration;

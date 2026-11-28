@@ -434,7 +434,7 @@ public class MainPOSView extends JFrame {
         };
         for (String k : keys) {
             JLabel lbl = new JLabel(k);
-            lbl.setFont(new Font("Consolas", Font.BOLD, 12));
+            lbl.setFont(Theme.font(Font.BOLD, 12));
             lbl.setForeground(new Color(226, 232, 240));
             bar.add(lbl);
         }
