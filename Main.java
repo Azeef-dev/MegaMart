@@ -41,12 +41,12 @@ public class Main extends JFrame {
         cardLayout = new CardLayout();
         mainContainer = new JPanel(cardLayout);
 
-        // Screens banana
+        
         mainContainer.add(createLoginScreen(), "LOGIN");
         mainContainer.add(createMainAppScreen(), "APP");
 
         add(mainContainer);
-        cardLayout.show(mainContainer, "LOGIN"); // Pehle Login screen dikhao
+        cardLayout.show(mainContainer, "LOGIN"); 
     }
 
     //  1. LOGIN SCREEN 
