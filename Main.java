@@ -49,7 +49,7 @@ public class Main extends JFrame {
         cardLayout.show(mainContainer, "LOGIN"); // Pehle Login screen dikhao
     }
 
-    // ================= 1. LOGIN SCREEN =================
+    //  1. LOGIN SCREEN 
     private JPanel createLoginScreen() {
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(new Color(24, 44, 97)); // Dark Blue Background
@@ -98,7 +98,7 @@ public class Main extends JFrame {
         return panel;
     }
 
-    // ================= 2. MAIN APPLICATION SCREEN =================
+    //  2. MAIN APPLICATION SCREEN 
     private JPanel createMainAppScreen() {
         JPanel panel = new JPanel(new BorderLayout());
 
@@ -138,7 +138,7 @@ public class Main extends JFrame {
         return panel;
     }
 
-    // ================= TAB 1: INVENTORY MANAGEMENT =================
+    //  TAB 1: INVENTORY MANAGEMENT 
     private JPanel createInventoryTab() {
         JPanel panel = new JPanel(new BorderLayout(15, 15));
         panel.setBorder(new EmptyBorder(15, 15, 15, 15));
@@ -222,7 +222,7 @@ public class Main extends JFrame {
         return panel;
     }
 
-    // ================= TAB 2: BILLING / POS SYSTEM =================
+    //  TAB 2: BILLING / POS SYSTEM 
     private JPanel createBillingTab() {
         JPanel panel = new JPanel(new GridLayout(1, 2, 15, 15));
         panel.setBorder(new EmptyBorder(15, 15, 15, 15));
@@ -391,7 +391,7 @@ public class Main extends JFrame {
         return panel;
     }
 
-    // ================= TAB 3: SALES DASHBOARD =================
+    //  TAB 3: SALES DASHBOARD 
     private JPanel createDashboardTab() {
         JPanel panel = new JPanel(new GridLayout(1, 3, 20, 20));
         panel.setBorder(new EmptyBorder(50, 30, 300, 30));
